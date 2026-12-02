@@ -49,16 +49,19 @@ main { max-width: 1240px; margin: 0 auto; padding: 20px 24px 8px; }
 .ctl.check { flex-direction: row; align-items: center; gap: 8px; padding-bottom: 9px; text-transform: none; font-size: 14px; color: var(--text); letter-spacing: 0; }
 .ctl.check input { width: 17px; height: 17px; accent-color: var(--amber); }
 .count { color: var(--muted); font-size: 13px; margin: 4px 0 10px; font-family: var(--mono); }
-.table-wrap { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--panel); }
+.table-wrap { border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; background: var(--panel); }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
+#board, #live-table { min-width: 780px; }
 thead th {
   text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted);
   padding: 10px 12px; background: var(--panel2); border-bottom: 1px solid var(--line); white-space: nowrap;
 }
-tbody td { padding: 9px 12px; border-bottom: 1px solid #1b221e; vertical-align: top; }
+tbody td { padding: 8px 12px; border-bottom: 1px solid #1b221e; vertical-align: top; }
 tbody tr:last-child td { border-bottom: none; }
 tbody tr.row { cursor: pointer; }
 tbody tr.row:hover { background: #1a201c; }
+tbody tr.row:focus-visible { background: #1a201c; outline: 2px solid var(--amber); outline-offset: -2px; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; }
 th.num, td.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
 td.rank { color: var(--amber); font-weight: 600; }
 .pname { font-weight: 600; }
@@ -97,6 +100,7 @@ td.rank { color: var(--amber); font-weight: 600; }
 .val-table tr:last-child td { border-bottom: none; }
 .val-table td.num { font-family: var(--mono); text-align: right; }
 .val-table .total td { border-top: 2px solid var(--amber-dim); font-weight: 700; color: var(--amber); }
+.val-note { color: var(--muted); font-size: 12.5px; margin: 10px 0 0; }
 .steps { margin: 0; padding-left: 22px; }
 .farm-card { margin-top: 20px; }
 @media (min-width: 900px) { .farm-card .steps { columns: 2; column-gap: 40px; } .farm-card .steps li { break-inside: avoid; } }
